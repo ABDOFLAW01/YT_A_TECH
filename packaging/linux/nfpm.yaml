@@ -1,7 +1,7 @@
 name: yt-a-tech
 arch: amd64
 platform: linux
-version: 1.0.3
+version: 1.0.4
 section: video
 priority: optional
 maintainer: YT_A_TECH

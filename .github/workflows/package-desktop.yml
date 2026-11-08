@@ -136,15 +136,15 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - uses: gradle/actions/setup-gradle@v4
-        id: setup_gradle
-        continue-on-error: true
-        with:
-          gradle-version: "8.9"
-      - uses: gradle/actions/setup-gradle@v4
-        if: steps.setup_gradle.outcome == 'failure'
-        with:
-          gradle-version: "8.9"
+      - name: Install Gradle 8.9
+        run: |
+          archive="$RUNNER_TEMP/gradle-8.9-bin.zip"
+          curl --fail --location --retry 5 --retry-all-errors --retry-delay 5 \
+            --output "$archive" \
+            https://repo.huaweicloud.com/gradle/gradle-8.9-bin.zip
+          echo "d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab  $archive" | sha256sum --check
+          unzip -q "$archive" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/gradle-8.9/bin" >> "$GITHUB_PATH"
       - name: Build Android APK
         working-directory: android
         run: |
