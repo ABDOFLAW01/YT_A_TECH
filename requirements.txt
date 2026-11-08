@@ -1,0 +1,7 @@
+numpy
+reedsolo
+cryptography
+yt-dlp
+customtkinter
+Pillow
+imageio-ffmpeg

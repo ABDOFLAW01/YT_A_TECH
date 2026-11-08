@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.YTATech" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#D92F43</item>
+        <item name="colorSecondary">#FF4D5A</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">?attr/isLightTheme</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+    </style>
+</resources>

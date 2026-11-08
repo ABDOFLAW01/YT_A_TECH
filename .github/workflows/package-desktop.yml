@@ -1,0 +1,163 @@
+name: Package YT_A_TECH
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install build dependencies
+        run: |
+          python -m pip install --upgrade pip pyinstaller
+          python -m pip install -r requirements.txt
+      - name: Build Windows app
+        run: >
+          python -m PyInstaller --noconfirm --clean --onefile --windowed
+          --name YT_A_TECH --distpath dist_final
+          --icon assets/branding/yt-a-tech.ico
+          --add-data "assets/branding/yt-a-tech-logo.png;assets/branding"
+          --collect-all yt_dlp --collect-all customtkinter
+          --collect-all imageio_ffmpeg downloader_gui.py
+      - name: Install Inno Setup
+        run: choco install innosetup --yes --no-progress
+      - name: Build Windows installer
+        shell: pwsh
+        run: |
+          $compiler = @(
+            "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+            "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe"
+          ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $compiler) { throw "Inno Setup compiler was not found." }
+          & $compiler packaging\windows\YT_A_TECH.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YT_A_TECH-Windows-x64
+          path: YT_A_TECH-Setup.exe
+          if-no-files-found: error
+
+  macos:
+    strategy:
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install build dependencies
+        run: |
+          python -m pip install --upgrade pip pyinstaller
+          python -m pip install -r requirements.txt
+          python -c "import tkinter, PIL, yt_dlp"
+      - name: Build macOS app
+        run: >
+          python -m PyInstaller --noconfirm --clean --windowed
+          --name YT_A_TECH --icon assets/branding/yt-a-tech.icns
+          --add-data assets/branding/yt-a-tech-logo.png:assets/branding
+          --collect-all yt_dlp --collect-all customtkinter
+          --collect-all imageio_ffmpeg downloader_gui.py
+      - name: Create drag-and-drop disk image
+        run: |
+          mkdir -p dist/dmg
+          cp -R dist/YT_A_TECH.app dist/dmg/YT_A_TECH.app
+          ln -s /Applications dist/dmg/Applications
+          hdiutil create -volname YT_A_TECH -srcfolder dist/dmg -ov -format UDZO "dist/YT_A_TECH-macOS-${{ matrix.arch }}.dmg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YT_A_TECH-macOS-${{ matrix.arch }}
+          path: dist/YT_A_TECH-macOS-${{ matrix.arch }}.dmg
+          if-no-files-found: error
+
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes python3-tk libtk8.6 libtcl8.6
+          python -m pip install --upgrade pip pyinstaller
+          python -m pip install -r requirements.txt
+          python -c "import tkinter, PIL, yt_dlp"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+      - name: Install nfpm
+        run: go install github.com/goreleaser/nfpm/v2/cmd/nfpm@v2.41.3
+      - name: Build Linux app
+        run: >
+          python -m PyInstaller --noconfirm --clean --onefile --windowed
+          --name YT_A_TECH --distpath dist
+          --add-data assets/branding/yt-a-tech-logo.png:assets/branding
+          --collect-all yt_dlp --collect-all customtkinter
+          --collect-all imageio_ffmpeg downloader_gui.py
+      - name: Build deb and rpm packages
+        run: |
+          mkdir -p dist
+          "$(go env GOPATH)/bin/nfpm" package --config packaging/linux/nfpm.yaml --packager deb --target dist/YT_A_TECH-linux-amd64.deb
+          "$(go env GOPATH)/bin/nfpm" package --config packaging/linux/nfpm.yaml --packager rpm --target dist/YT_A_TECH-linux-x86_64.rpm
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YT_A_TECH-Linux
+          path: |
+            dist/YT_A_TECH-linux-amd64.deb
+            dist/YT_A_TECH-linux-x86_64.rpm
+          if-no-files-found: error
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Build Android APK
+        working-directory: android
+        run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YT_A_TECH-Android
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, macos, linux, android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: YT_A_TECH-*
+          path: release-assets
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: release-assets/*
+          generate_release_notes: true

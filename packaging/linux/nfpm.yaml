@@ -1,0 +1,17 @@
+name: yt-a-tech
+arch: amd64
+platform: linux
+version: 1.0.0
+section: video
+priority: optional
+maintainer: YT_A_TECH
+description: Video downloader for sites supported by yt-dlp.
+contents:
+  - src: dist/YT_A_TECH
+    dst: /usr/bin/yt-a-tech
+    file_info:
+      mode: 0755
+  - src: packaging/linux/yt-a-tech.desktop
+    dst: /usr/share/applications/yt-a-tech.desktop
+  - src: assets/branding/yt-a-tech-logo.png
+    dst: /usr/share/icons/hicolor/512x512/apps/yt-a-tech.png

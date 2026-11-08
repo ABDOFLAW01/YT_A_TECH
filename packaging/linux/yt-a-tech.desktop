@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=YT_A_TECH
+Comment=Download videos from supported sites
+Exec=yt-a-tech
+Icon=yt-a-tech
+Terminal=false
+Categories=AudioVideo;Video;Network;
+StartupNotify=true
