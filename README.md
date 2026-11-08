@@ -1,41 +1,38 @@
-# YT_A_TECH
+# YT_A_TECH — تنزيل التطبيق
 
-برنامج لتنزيل الفيديوهات وقوائم التشغيل من المواقع التي يدعمها `yt-dlp`، بواجهة عربية أو إنجليزية ومظهر فاتح أو داكن أو مطابق للنظام.
+<div dir="rtl">
 
-الصق الرابط ليكتشف التطبيق المنصة ونوع المحتوى ويعرض صورة الغلاف إن كانت متاحة. يمكن تحديد نطاق أرقام الفيديوهات في قائمة التشغيل واختيار الجودة ومجلد الحفظ.
+**YT_A_TECH** برنامج بسيط لتنزيل الفيديوهات وقوائم التشغيل من المواقع التي يدعمها التطبيق. الصق الرابط، راجع اسم الفيديو وصورة الغلاف، واختر الجودة ومكان الحفظ. يدعم التطبيق العربية والإنجليزية، والوضع الفاتح والداكن وإعدادات النظام.
 
-## Windows
+## نزّل التطبيق
 
-نزّل `YT_A_TECH-Setup.exe` من صفحة [Releases](https://github.com/ABDOFLAW01/YT_A_TECH/releases). يتيح المثبّت اختيار مجلد التثبيت، إنشاء اختصار اختياري على سطح المكتب، ويضيف اختصارًا إلى قائمة ابدأ وأداة إزالة التثبيت.
+اختر النسخة المناسبة لجهازك واضغط على رابط التنزيل:
 
-لتشغيل المصدر مباشرة:
+| جهازك | النسخة | تنزيل |
+|---|---|---|
+| Windows 10/11 — ‏64-bit | مُثبّت Windows؛ يمكنك اختيار مكان التثبيت | [تنزيل YT_A_TECH-Setup.exe](https://github.com/ABDOFLAW01/YT_A_TECH-Downloads/releases/latest/download/YT_A_TECH-Setup.exe) |
+| macOS — أجهزة Apple Silicon (M1/M2/M3/M4) | ملف DMG | [تنزيل نسخة Apple Silicon](https://github.com/ABDOFLAW01/YT_A_TECH-Downloads/releases/latest/download/YT_A_TECH-macOS-arm64.dmg) |
+| macOS — أجهزة Intel | ملف DMG | [تنزيل نسخة Intel](https://github.com/ABDOFLAW01/YT_A_TECH-Downloads/releases/latest/download/YT_A_TECH-macOS-x64.dmg) |
+| Linux — Ubuntu/Debian، ‏64-bit | حزمة DEB | [تنزيل حزمة DEB](https://github.com/ABDOFLAW01/YT_A_TECH-Downloads/releases/latest/download/YT_A_TECH-linux-amd64.deb) |
+| Linux — Fedora/RHEL، ‏64-bit | حزمة RPM | [تنزيل حزمة RPM](https://github.com/ABDOFLAW01/YT_A_TECH-Downloads/releases/latest/download/YT_A_TECH-linux-x86_64.rpm) |
+| Android — الهواتف والأجهزة اللوحية | ملف APK للتثبيت اليدوي | [تنزيل تطبيق Android](https://github.com/ABDOFLAW01/YT_A_TECH-Downloads/releases/latest/download/app-debug.apk) |
 
-```powershell
-python -m pip install -r requirements.txt
-python ytdisk.py
-```
+[عرض كل الإصدارات والملفات](https://github.com/ABDOFLAW01/YT_A_TECH-Downloads/releases/latest)
 
-لإنشاء EXE ومثبّت Windows من المصدر، ثبّت Inno Setup ثم شغّل:
+## طريقة التثبيت
 
-```powershell
-python -m pip install pyinstaller
-python -m PyInstaller --noconfirm --clean --onefile --windowed --name YT_A_TECH --distpath .\dist_final --icon assets\branding\yt-a-tech.ico --add-data "assets\branding\yt-a-tech-logo.png;assets\branding" --collect-all yt_dlp --collect-all customtkinter --collect-all imageio_ffmpeg downloader_gui.py
-iscc packaging\windows\YT_A_TECH.iss
-```
+- **Windows:** نزّل ملف التثبيت وافتحه، ثم اختر مجلد التثبيت واتبع الخطوات الظاهرة.
+- **macOS:** افتح ملف DMG واسحب التطبيق إلى مجلد **Applications**. التطبيق غير موثّق حاليًا بشهادة Apple Developer، لذلك قد يعرض macOS تنبيهًا عند فتحه.
+- **Linux:** افتح ملف DEB أو RPM بمدير الحزم في توزيعتك وثبّته.
+- **Android:** نزّل APK وافتحه لإكمال التثبيت. قد يطلب Android السماح لمتصفحك أو مدير الملفات بتثبيت تطبيقات من هذا المصدر؛ اسمح بذلك لهذا التثبيت فقط، ثم أوقف الإذن بعده إن رغبت. هذه النسخة للتثبيت اليدوي والاختبار وليست إصدار Google Play.
 
-## macOS وLinux وAndroid
+## نظرة سريعة على التطبيق
 
-عند دفع tag بصيغة `v*` إلى GitHub، يبني سير العمل حزمًا لأنظمة Windows وmacOS (Apple Silicon وIntel) وLinux (DEB وRPM) وAndroid، ثم يرفقها تلقائيًا بإصدار GitHub. يمكن تشغيل بناء الحزم يدويًا من تبويب Actions، لكن إنشاء Release يتم عند دفع tag فقط.
+- يتعرف على الرابط والمنصة ونوع المحتوى، ويعرض صورة الغلاف إذا كانت متاحة.
+- يدعم تنزيل فيديو مفرد أو قائمة تشغيل، مع إمكانية تحديد أرقام البداية والنهاية للقائمة.
+- يتيح اختيار الجودة ومجلد التنزيل.
+- واجهة بالعربية أو الإنجليزية، ومظهر فاتح أو داكن أو مطابق للنظام.
 
-حزم macOS غير موقّعة بشهادة Apple Developer، وقد يعرض Gatekeeper تحذيرًا. APK Android المبني في CI نسخة debug موقّعة تلقائيًا ومناسبة للتثبيت اليدوي والاختبار، وليست إصدارًا موقّعًا للنشر على Google Play.
+دعم المواقع يعتمد على `yt-dlp` وقد يختلف حسب الموقع أو يتطلب تسجيل الدخول. نزّل المحتوى الذي تملك حق تنزيله، والتزم بحقوق النشر وشروط المنصة.
 
-## سطر الأوامر
-
-وظائف تخزين الملفات داخل الفيديو متاحة أيضًا من سطر الأوامر:
-
-```bash
-python ytdisk.py encode file.zip -o upload.mp4
-python ytdisk.py decode downloaded.mp4 -o restored
-```
-
-يعتمد دعم المواقع على `yt-dlp`، وقد تتطلب بعض المواقع تسجيل الدخول أو لا تكون مدعومة. استخدم الأداة لتنزيل المحتوى الذي تملك حق تنزيله، واحترم حقوق النشر وشروط المنصة.
+</div>
