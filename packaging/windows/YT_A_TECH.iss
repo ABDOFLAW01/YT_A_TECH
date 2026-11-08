@@ -1,5 +1,5 @@
 #define AppName "YT_A_TECH"
-#define AppVersion "1.0.2"
+#define AppVersion "1.0.3"
 #define AppPublisher "YT_A_TECH"
 #define AppExeName "YT_A_TECH.exe"
 
