@@ -137,6 +137,12 @@ jobs:
           distribution: temurin
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
+        id: setup_gradle
+        continue-on-error: true
+        with:
+          gradle-version: "8.9"
+      - uses: gradle/actions/setup-gradle@v4
+        if: steps.setup_gradle.outcome == 'failure'
         with:
           gradle-version: "8.9"
       - name: Build Android APK
